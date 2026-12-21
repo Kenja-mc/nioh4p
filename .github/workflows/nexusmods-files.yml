@@ -44,6 +44,24 @@ jobs:
             -H "Application-Version: 1.0" \
             "https://api.nexusmods.com/v3/mods/$MOD_UID/files" \
             | python3 -c 'import json,sys; d=json.load(sys.stdin)["data"]["mod_files"]; [print(f.get("id"), "|", f.get("name"), "|", f.get("is_active"), "|", f.get("versions_count")) for f in d]'
+          echo "== v3 versions (security scan status) =="
+          for fid in $(curl -fsS -H "apikey: $NEXUS_API_KEY" \
+            -H "Application-Name: nioh4p-ci" \
+            -H "Application-Version: 1.0" \
+            "https://api.nexusmods.com/v3/mods/$MOD_UID/files" \
+            | python3 -c 'import json,sys; print(" ".join(f["id"] for f in json.load(sys.stdin)["data"]["mod_files"]))'); do
+            curl -fsS -H "apikey: $NEXUS_API_KEY" \
+              -H "Application-Name: nioh4p-ci" \
+              -H "Application-Version: 1.0" \
+              "https://api.nexusmods.com/v3/mod-files/$fid/versions" \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin)["data"]["versions"]; [print(v.get("file",{}).get("id"), "|", v.get("version"), "|", v.get("category"), "|", v.get("security_scan_status"), "|", "primary" if v.get("is_primary") else "") for v in d]'
+          done
+          echo "== v1 mod metadata =="
+          curl -fsS -H "apikey: $NEXUS_API_KEY" \
+            -H "Application-Name: nioh4p-ci" \
+            -H "Application-Version: 1.0" \
+            https://api.nexusmods.com/v1/games/nioh/mods/43.json \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print({k:v for k,v in d.items() if any(s in k.lower() for s in ("permission","donation","asset","tag","status","version","category","allow")) and k != "description"})'
           echo "== files (mod 43) =="
           curl -fsS -H "apikey: $NEXUS_API_KEY" \
             -H "Application-Name: nioh4p-ci" \
