@@ -4,9 +4,10 @@
 #                         add-ons -> build/addons/, research -> build/research/
 #   ./build.sh --harness  also the smoke-test artifacts -> build/smoke/
 #
-# The DLLs must not link the UCRT: Proton's Wine ships no api-ms-win-crt-*
-# apisets, so a CRT-linked dinput8.dll stops nioh.exe from starting.
-# src/common/freestanding.c provides the few libc bodies; Kernel32 only.
+# Freestanding: KERNEL32 imports only, no CRT runtime or startup. The game's
+# EOSSDK imports api-ms-win-crt-* and runs under Proton; the KERNEL32-only
+# import table is a deliberate constraint (tools/importcheck.py, docs/SAFETY.md).
+# src/common/freestanding.c supplies the few libc bodies.
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -31,6 +32,7 @@ if [ -z "$ZIG_BIN" ]; then
     fi
 fi
 
+FREESTANDING_FLAGS=(-ffreestanding -fno-builtin)
 CC=()
 SYSINC=()
 if [ -n "$ZIG_BIN" ]; then
@@ -41,6 +43,7 @@ if [ -n "$ZIG_BIN" ]; then
 elif command -v x86_64-w64-mingw32-gcc >/dev/null; then
     echo "== building with mingw-w64 =="
     CC=(x86_64-w64-mingw32-gcc)
+    FREESTANDING_FLAGS+=(-fno-tree-loop-distribute-patterns)
 else
     echo "no cross compiler found; install zig or mingw-w64" >&2
     exit 1
@@ -57,6 +60,11 @@ if [ -z "$RC_BIN" ] || [ -z "$CVTRES_BIN" ]; then
 fi
 "$RC_BIN" /FO build/nioh3p.res src/proxy/nioh3p.rc
 "$CVTRES_BIN" /MACHINE:X64 /OUT:build/nioh3p.rc.obj build/nioh3p.res
+
+# Compile the freestanding shim once, in freestanding mode: GCC otherwise
+# folds the byte loops into calls to themselves.
+"${CC[@]}" -O2 -Wall -Wextra "${FREESTANDING_FLAGS[@]}" "${SYSINC[@]}" \
+    -c -o build/freestanding.o src/common/freestanding.c
 
 # -lkernel32 goes after the objects at every link site: GNU ld discards an
 # archive before later objects reference it (zig cc happens to tolerate the
@@ -76,7 +84,7 @@ build_dll() {
 CORE_SOURCES=(src/proxy/util.c src/proxy/log.c src/proxy/config.c src/proxy/pe.c \
     src/proxy/patch.c src/proxy/eos.c src/proxy/steam.c src/proxy/rules.c \
     src/proxy/gamepatch.c src/proxy/gamehooks.c src/proxy/hud.c src/proxy/prep.c \
-    src/proxy/main.c src/proxy/addons.c src/common/freestanding.c)
+    src/proxy/main.c src/proxy/addons.c build/freestanding.o)
 build_dll build/dinput8.dll "${CORE_SOURCES[@]}" src/proxy/dinput8.def
 # The plugin artifact is the same bytes under the loader-facing name; a copy,
 # not a second link, so the two stay byte-identical.
@@ -102,9 +110,9 @@ for feature in $ADDONS; do
     [ -f "$src" ] || { echo "missing add-on source: $src" >&2; exit 1; }
     name="nioh4p-${feature//_/-}"
     build_dll "build/addons/$name.dll" \
-        "$src" src/addons/runtime.c src/common/freestanding.c src/addons/addon.def
+        "$src" src/addons/runtime.c build/freestanding.o src/addons/addon.def
     build_dll "build/research/addons/$name.dll" -DNIOH3P_RESEARCH=1 \
-        "$src" src/addons/runtime.c src/common/freestanding.c src/addons/addon.def
+        "$src" src/addons/runtime.c build/freestanding.o src/addons/addon.def
 done
 
 # A zero optional-header checksum is a generic-heuristic signal; recompute it.
@@ -115,6 +123,10 @@ python3 tools/pechecksum.py build/research/nioh4p.dll
 for dll in build/addons/*.dll build/research/addons/*.dll; do
     python3 tools/pechecksum.py "$dll"
 done
+python3 tools/importcheck.py \
+    build/dinput8.dll build/nioh4p.dll \
+    build/research/dinput8.dll build/research/nioh4p.dll \
+    build/addons/*.dll build/research/addons/*.dll
 
 echo "== built the core (build/dinput8.dll = build/nioh4p.dll),"
 echo "   five add-ons (build/addons/) and the research counterparts =="
@@ -166,7 +178,7 @@ mkdir -p "$ENEMY_HEALTH"
 "${CC[@]}" -O2 -Wall -Wextra -nostdlib "${SYSINC[@]}" \
     -Wl,--entry=mainCRTStartup -Wl,--subsystem,console \
     -o "$ENEMY_HEALTH/testgame.exe" tools/testgame/enemy_health.c \
-    src/common/freestanding.c -lkernel32
+    build/freestanding.o -lkernel32
 
 echo "== built harness =="
 ls -l "$SMOKE"

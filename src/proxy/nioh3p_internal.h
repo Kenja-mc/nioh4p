@@ -11,8 +11,8 @@
  * Nothing is faked; docs/FINDINGS.md and docs/RE_TOKOYO_COOP.md carry the
  * evidence.
  *
- * Freestanding: no CRT and no api-ms-win-crt-* imports - Proton's Wine ships
- * none, so a CRT-linked DLL stops the game from starting. Kernel32 only.
+ * Freestanding: KERNEL32 imports only. src/common/freestanding.c supplies the
+ * libc and compiler helpers; tools/importcheck.py enforces the import table.
  *
  * Config: nioh3p.ini next to this DLL. The log goes to out_dir when set, else
  * next to the DLL, else %TEMP%; an existing nioh3p.log moves to

@@ -124,7 +124,13 @@ Implemented and verified (`src/proxy/nioh3p_proxy.c`):
 1. `dinput8.dll` proxy. `nioh.exe` imports `dinput8.dll` statically, so the
    loader maps the DLL before the DRM stub runs. Every real DirectInput export
    is forwarded to the system DLL. The build is freestanding with KERNEL32
-   imports only, because Proton's Wine ships no `api-ms-win-crt-*` apisets.
+   imports only, enforced by `tools/importcheck.py` and described in
+   `docs/SAFETY.md`. The rule is deliberate, not a Wine gap: Proton
+   Experimental 11.0 ships `msvcrt.dll` and `ucrtbase.dll`, its apiset schema
+   maps `api-ms-win-crt-*` to `ucrtbase.dll`, and `EOSSDK-Win64-Shipping.dll`
+   imports those apisets and runs. `msvcrt.dll` exports the six helpers, but
+   importing it would add a second loaded DLL to a proxy that maps before the
+   game entry point, so the freestanding shim stays.
 2. Runtime image dumper. It waits until `.text` is decrypted, then writes the
    whole 50,782,208-byte runtime image (`nioh3p_image_boot.bin` / `_settled.bin`
    plus a JSON manifest). This is what makes the game's code analyzable at all.
