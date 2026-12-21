@@ -47,6 +47,8 @@ Review logs before sharing them. They can contain lobby IDs and file paths.
 To uninstall, close Nioh and remove only the mod files that you installed:
 `dinput8.dll`, `nioh3p.ini`, the `DLLMods\nioh4p*` files and the `nioh3p*.log` logs.
 
+License: [MIT](LICENSE).
+
 Not affiliated with or endorsed by Koei Tecmo or Team Ninja.
 
 [Releases](https://github.com/Kenja-mc/nioh4p/releases) ·
