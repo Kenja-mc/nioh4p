@@ -20,7 +20,7 @@ Fill each `<…>` placeholder before publishing.
 
 - Game: Nioh (Complete Edition), Nexus game id `nioh`
 - Mod name: `Four Player Co-op (Torii Gate)`
-- Version: `1.1.3` - matches the VERSIONINFO inside `dinput8.dll`
+- Version: `1.1.4` - matches the VERSIONINFO inside `dinput8.dll`
 - Category: Gameplay
 - Tags: `Co-op`, `Multiplayer`, `Utility`, `DLL`
 - Summary (<= 200 chars): `Play Nioh missions with up to four players through the Torii Gate. Raises the game's own lobby size, adds the fourth player's health bar (a plain gauge for now), and comes with optional add-ons.`
@@ -30,7 +30,7 @@ Fill each `<…>` placeholder before publishing.
 - Permissions: players may use the mod and share the page link; no re-uploads,
   no monetization, no paid mod packs.
 - Live page (draft, unpublished): https://www.nexusmods.com/nioh/mods/43 -
-  nine files uploaded (main `All-in-one (core and add-ons)` 1.1.3 + eight
+  nine files uploaded (main `All-in-one (core and add-ons)` 1.1.4 + eight
   optionals), category Gameplay, tags Gameplay + Utilities for Players,
   description BBCode pasted, permissions preset applied, third-party = none.
   Four early optional entries show version `1` (rename/fix via their Update
@@ -100,13 +100,14 @@ collected Kodama.
 
 ## 3. Files tab
 
-- Main file: `nioh4p-all.zip` (version `1.1.3`, category Main). One zip, no
+- Main file: `nioh4p-all.zip` (version `1.1.4`, category Main). One zip, no
   nested archives.
 - Optional files: `nioh4p-player.zip` (core only) and the five
   `nioh4p-<addon>.zip` per-piece add-ons, for players who do not want the
   whole set. `nioh4p-plugin.zip` for external-loader setups.
-- An optional `nioh4p-1.1.3-source.zip` with `src/`, `build.sh` and
-  `tools/pechecksum.py` helps vendor reviews and users.
+- An optional `nioh4p-1.1.4-source.zip` with `src/`, `build.sh`,
+  `tools/pechecksum.py` and `tools/importcheck.py` helps vendor reviews and
+  users.
 - Do not include dumps, logs or test tools.
 
 ## 4. Images (uploaded 2026-11-02 from test-rig captures; generic account names only)
@@ -121,7 +122,7 @@ collected Kodama.
 ## 5. Pre-publish checklist
 
 - [ ] Freeze the release hash: core `dinput8.dll` SHA-256
-      `2d1cdddce6134fefd019f18da62848fd969394aa35d6094c004ef4ab102655e5`.
+      `e14a5b58f1de1109854f14ef6d61c0845c4e8ae47c82edbd13724796f140d87e`.
 - [ ] Scan that DLL on VirusTotal and put the link in the description. Expect
       a handful of generic-heuristic flags like the predecessor's 5/71. The
       `virustotal-scan` workflow uploads every release zip and DLL
@@ -149,7 +150,7 @@ them.
 
 ## 7. Automation (GitHub Actions, dormant until armed)
 
-Two workflows sit next to `ci.yml` in `.github/workflows/`.
+Three workflows sit next to `ci.yml` in `.github/workflows/`.
 
 - `virustotal-scan` — fires on every release publish, or is dispatched with a
   tag: scans each release zip and the DLLs inside them through the free
@@ -163,3 +164,6 @@ Two workflows sit next to `ci.yml` in `.github/workflows/`.
   and cannot create file entries, so first uploads stay on the web UI (§1,
   §6); use the workflow for re-uploads and version bumps of the existing
   entries.
+- `nexusmods-files` — manual only; validates `NEXUS_API_KEY` and prints the
+  file entries on mod 43 (`file_id`, name, version, category) for the upload
+  workflow's `file_id` input.

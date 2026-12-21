@@ -1,0 +1,39 @@
+name: nexusmods-files
+
+# Validates NEXUS_API_KEY and lists the file entries on the Nexus Mods page
+# (mod_id 43) so an upload can target the right file_id. Dispatch-only; the
+# key is sent only to api.nexusmods.com and never printed.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate the key and list files
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
+        run: |
+          if [ -z "$NEXUS_API_KEY" ]; then
+            echo "::error::The NEXUS_API_KEY secret is not set."
+            exit 1
+          fi
+          echo "== validate =="
+          curl -fsS -H "apikey: $NEXUS_API_KEY" \
+            https://api.nexusmods.com/v1/users/validate.json \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print("user:", d.get("name"), "premium:", d.get("is_premium"), "mods:", d.get("mods"))'
+          echo "== files (mod 43) =="
+          curl -fsS -H "apikey: $NEXUS_API_KEY" \
+            -H "Application-Name: nioh4p-ci" \
+            -H "Application-Version: 1.0" \
+            https://api.nexusmods.com/v1/games/nioh/mods/43/files.json \
+            | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+for f in d.get("files", []):
+    print(f.get("file_id"), "|", f.get("name"), "|", f.get("version"),
+          "|", f.get("category_name"))
+'
