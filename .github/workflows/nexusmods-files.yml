@@ -25,6 +25,12 @@ jobs:
           curl -fsS -H "apikey: $NEXUS_API_KEY" \
             https://api.nexusmods.com/v1/users/validate.json \
             | python3 -c 'import json,sys; d=json.load(sys.stdin); print("user:", d.get("name"), "premium:", d.get("is_premium"), "mods:", d.get("mods"))'
+          echo "== mod 43 =="
+          curl -fsS -H "apikey: $NEXUS_API_KEY" \
+            -H "Application-Name: nioh4p-ci" \
+            -H "Application-Version: 1.0" \
+            https://api.nexusmods.com/v1/games/nioh/mods/43.json \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); print({k: d.get(k) for k in ("name","author","uploaded_by","version","status","mod_id")})'
           echo "== files (mod 43) =="
           curl -fsS -H "apikey: $NEXUS_API_KEY" \
             -H "Application-Name: nioh4p-ci" \
