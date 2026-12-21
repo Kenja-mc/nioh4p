@@ -30,10 +30,4 @@ jobs:
             -H "Application-Name: nioh4p-ci" \
             -H "Application-Version: 1.0" \
             https://api.nexusmods.com/v1/games/nioh/mods/43/files.json \
-            | python3 -c '
-import json, sys
-d = json.load(sys.stdin)
-for f in d.get("files", []):
-    print(f.get("file_id"), "|", f.get("name"), "|", f.get("version"),
-          "|", f.get("category_name"))
-'
+            | python3 -c 'import json,sys; d=json.load(sys.stdin); [print(f.get("file_id"), "|", f.get("name"), "|", f.get("version"), "|", f.get("category_name")) for f in d.get("files", [])]'
