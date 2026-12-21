@@ -160,10 +160,10 @@ Three workflows sit next to `ci.yml` in `.github/workflows/`.
   variable `NEXUS_UPLOADS_ENABLED` is `true` and the `NEXUS_API_KEY` secret
   is set. It downloads one release asset, prints its SHA-256, and adds it as
   a new version of an existing file entry (`file_id` input; optional
-  description, changelog and page-version bump). The v3 upload API is beta
-  and cannot create file entries, so first uploads stay on the web UI (§1,
-  §6); use the workflow for re-uploads and version bumps of the existing
-  entries.
+  description, changelog, category and page-version bump). The v3 upload
+  API is beta and cannot create file entries, so first uploads stay on the
+  web UI (§1, §6); use the workflow for re-uploads and version bumps of the
+  existing entries.
 - `nexusmods-files` — manual only; validates `NEXUS_API_KEY` and prints the
   file entries on mod 43 (`file_id`, name, version, category) for the upload
   workflow's `file_id` input.

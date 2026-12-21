@@ -29,6 +29,10 @@ on:
         description: File description shown on the Files tab
         required: false
         default: ''
+      category:
+        description: File category (main or optional; match the existing entry)
+        required: false
+        default: main
       changelog:
         description: Optional changelog entry for this version
         required: false
@@ -82,7 +86,7 @@ jobs:
           filename: upload/${{ inputs.asset }}
           version: ${{ inputs.version }}
           description: ${{ inputs.description }}
-          category: main
+          category: ${{ inputs.category }}
           mod_id: '43'
           changelog: ${{ inputs.changelog }}
           update_mod_version: ${{ inputs.update_mod_version }}
