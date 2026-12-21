@@ -6,10 +6,12 @@ name: nexusmods-upload
 # NEXUS_UPLOADS_ENABLED is "true" and the NEXUS_API_KEY secret exists. Both
 # stay unset until an upload should actually go out.
 #
-# The v3 upload API (open beta) can only add a version to a file entry that
-# already exists. The first upload of a file — the normal case per
-# docs/NEXUS.md §6 — still goes through the Nexus web UI; this workflow
-# covers re-uploads and version bumps of an existing entry.
+ # The v3 upload API (open beta) can only add a version to a file entry that
+ # already exists. The first upload of a file — the normal case per
+ # docs/NEXUS.md §6 — still goes through the Nexus web UI; this workflow
+ # covers re-uploads and version bumps of an existing entry. The v3 endpoints
+ # take the API file id and unique mod id (see nexusmods-files), not the
+ # legacy per-game ids from the page URL.
 on:
   workflow_dispatch:
     inputs:
@@ -20,7 +22,7 @@ on:
         description: Release zip to upload (e.g. nioh4p-all.zip)
         required: true
       file_id:
-        description: Nexus file entry id to update (see the page's Files tab)
+        description: Nexus API file id to update (see the nexusmods-files workflow)
         required: true
       version:
         description: Version string (must match src/proxy/nioh3p.rc)
@@ -87,7 +89,7 @@ jobs:
           version: ${{ inputs.version }}
           description: ${{ inputs.description }}
           category: ${{ inputs.category }}
-          mod_id: '43'
+          mod_id: '11832634900523'
           changelog: ${{ inputs.changelog }}
           update_mod_version: ${{ inputs.update_mod_version }}
 

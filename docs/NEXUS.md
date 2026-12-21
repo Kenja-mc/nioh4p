@@ -163,7 +163,8 @@ Three workflows sit next to `ci.yml` in `.github/workflows/`.
   description, changelog, category and page-version bump). The v3 upload
   API is beta and cannot create file entries, so first uploads stay on the
   web UI (§1, §6); use the workflow for re-uploads and version bumps of the
-  existing entries.
+  existing entries. The v3 endpoints take the API file id and the unique mod
+  id, not the legacy per-game ids from the page URL.
 - `nexusmods-files` — manual only; validates `NEXUS_API_KEY` and prints the
-  file entries on mod 43 (`file_id`, name, version, category) for the upload
-  workflow's `file_id` input.
+  file entries on mod 43: legacy v1 ids/versions, and the v3 API file ids and
+  mod id for the upload workflow.
