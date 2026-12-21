@@ -29,12 +29,11 @@ Fill each `<…>` placeholder before publishing.
   installs the mod.
 - Permissions: players may use the mod and share the page link; no re-uploads,
   no monetization, no paid mod packs.
-- Live page (draft, unpublished): https://www.nexusmods.com/nioh/mods/43 -
-  nine files uploaded (main `All-in-one (core and add-ons)` 1.1.4 + eight
-  optionals), category Gameplay, tags Gameplay + Utilities for Players,
-  description BBCode pasted, permissions preset applied, third-party = none.
-  Four early optional entries show version `1` (rename/fix via their Update
-  menu). Publish waits on Media images.
+- Live page (published): https://www.nexusmods.com/nioh/mods/43 - nine file
+  entries at version 1.1.4 (main `All-in-one (core and add-ons)` plus eight
+  optionals; the 1.1.3 versions are archived as old versions), category
+  Gameplay, tags Gameplay + Utilities for Players, description BBCode
+  pasted, permissions preset applied, third-party = none.
 - Credits: `A3delta`. Source and test notes: https://github.com/Kenja-mc/nioh4p
 
 ## 2. Description (paste as BBCode)
@@ -78,8 +77,8 @@ behavior in a live fight is still under test.
 
 [size=4]Antivirus[/size]
 The DLL is unsigned and patches game memory inside the game's own process,
-so some scanners flag it generically (currently 8 of 75 engines, all
-heuristics). VirusTotal: https://www.virustotal.com/gui/file/2d1cdddce6134fefd019f18da62848fd969394aa35d6094c004ef4ab102655e5. If yours blocks it, keep protection on and
+so some scanners flag it generically (currently 4 of 67 engines, all
+heuristics). VirusTotal: https://www.virustotal.com/gui/file/e14a5b58f1de1109854f14ef6d61c0845c4e8ae47c82edbd13724796f140d87e. If yours blocks it, keep protection on and
 report the detection - or delete the mod files and the game is stock again.
 
 [size=4]Limits[/size]
@@ -121,13 +120,11 @@ collected Kodama.
 
 ## 5. Pre-publish checklist
 
-- [ ] Freeze the release hash: core `dinput8.dll` SHA-256
+- [x] Freeze the release hash: core `dinput8.dll` SHA-256
       `e14a5b58f1de1109854f14ef6d61c0845c4e8ae47c82edbd13724796f140d87e`.
-- [ ] Scan that DLL on VirusTotal and put the link in the description. Expect
-      a handful of generic-heuristic flags like the predecessor's 5/71. The
-      `virustotal-scan` workflow uploads every release zip and DLL
-      automatically once the repository has the `VT_API_KEY` secret; its run
-      summary carries the report links.
+- [x] Scan that DLL on VirusTotal and put the link in the description. The
+      `virustotal-scan` workflow reports 4/67 heuristic flags for the core
+      DLL; its run summary carries the report links.
 - [ ] File the false-positive reports and keep the ticket numbers. Bitdefender
       — the engine behind seven of the eight flags — confirmed the false
       positive on 2026-11-04; Cynet is still open. Drafts in
@@ -150,7 +147,7 @@ them.
 
 ## 7. Automation (GitHub Actions, dormant until armed)
 
-Three workflows sit next to `ci.yml` in `.github/workflows/`.
+Four workflows sit next to `ci.yml` in `.github/workflows/`.
 
 - `virustotal-scan` — fires on every release publish, or is dispatched with a
   tag: scans each release zip and the DLLs inside them through the free
@@ -168,3 +165,5 @@ Three workflows sit next to `ci.yml` in `.github/workflows/`.
 - `nexusmods-files` — manual only; validates `NEXUS_API_KEY` and prints the
   file entries on mod 43: legacy v1 ids/versions, and the v3 API file ids and
   mod id for the upload workflow.
+- `nexusmods-description` — manual only; patches the mod 43 description from
+  a full BBCode string input and verifies the stored result.

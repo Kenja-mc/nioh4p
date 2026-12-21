@@ -1,0 +1,39 @@
+name: nexusmods-description
+
+# Patches the mod 43 description from a full BBCode string in Nexus editor
+# encoding and verifies the stored result. Dispatch-only; needs
+# NEXUS_API_KEY and the unique mod id 11832634900523.
+on:
+  workflow_dispatch:
+    inputs:
+      description:
+        description: Full mod description in Nexus editor BBCode encoding
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Patch and verify the description
+        env:
+          NEXUS_API_KEY: ${{ secrets.NEXUS_API_KEY }}
+          DESCRIPTION: ${{ inputs.description }}
+        run: |
+          if [ -z "$NEXUS_API_KEY" ]; then
+            echo "::error::The NEXUS_API_KEY secret is not set."
+            exit 1
+          fi
+          python3 -c 'import json,os; print(json.dumps({"description": os.environ["DESCRIPTION"]}))' > /tmp/body.json
+          curl -fsS -X PATCH \
+            -H "apikey: $NEXUS_API_KEY" \
+            -H "Content-Type: application/json" \
+            -H "Application-Name: nioh4p-ci" \
+            -H "Application-Version: 1.0" \
+            --data-binary @/tmp/body.json \
+            https://api.nexusmods.com/v3/mods/11832634900523
+          echo "patched; verifying"
+          curl -fsS https://api.nexusmods.com/v3/games/nioh/mods/43 \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin)["data"]; print("version:", d.get("version"), "desc_len:", len(d.get("description") or "")); print("new hash present:", "e14a5b58f1de1109854f14ef6d61c0845c4e8ae47c82edbd13724796f140d87e" in (d.get("description") or ""))'
