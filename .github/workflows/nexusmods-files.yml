@@ -31,6 +31,19 @@ jobs:
             -H "Application-Version: 1.0" \
             https://api.nexusmods.com/v1/games/nioh/mods/43.json \
             | python3 -c 'import json,sys; d=json.load(sys.stdin); print({k: d.get(k) for k in ("name","author","uploaded_by","version","status","mod_id")})'
+          echo "== v3 mod =="
+          MOD_UID=$(curl -fsS -H "apikey: $NEXUS_API_KEY" \
+            -H "Application-Name: nioh4p-ci" \
+            -H "Application-Version: 1.0" \
+            https://api.nexusmods.com/v3/games/nioh/mods/43 \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin)["data"]; print(d["id"])')
+          echo "mod_uid: $MOD_UID"
+          echo "== v3 files (API file ids) =="
+          curl -fsS -H "apikey: $NEXUS_API_KEY" \
+            -H "Application-Name: nioh4p-ci" \
+            -H "Application-Version: 1.0" \
+            "https://api.nexusmods.com/v3/mods/$MOD_UID/files" \
+            | python3 -c 'import json,sys; d=json.load(sys.stdin)["data"]["mod_files"]; [print(f.get("id"), "|", f.get("name"), "|", f.get("is_active"), "|", f.get("versions_count")) for f in d]'
           echo "== files (mod 43) =="
           curl -fsS -H "apikey: $NEXUS_API_KEY" \
             -H "Application-Name: nioh4p-ci" \
