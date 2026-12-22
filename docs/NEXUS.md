@@ -23,26 +23,25 @@ Fill each `<…>` placeholder before publishing.
 - Mod name: `Four Player Co-op (Torii Gate)`
 - Version: `1.1.4` - matches the VERSIONINFO inside `dinput8.dll`
 - Category: Gameplay
-- Tags: live `Utilities for Players` only; add the `AI Assisted` disclosure tag
-  (see §2).
+- Tags: live `AI Assisted` and `Utilities for Players` (see §2).
 - Summary (<= 200 chars): `Play Nioh missions with up to four players through the Torii Gate. Raises the game's own lobby size, adds the fourth player's health bar (a plain gauge for now), and comes with optional add-ons.`
 - Requirements: Nioh: Complete Edition (Steam), the same game build on every
   PC. Windows 10 or 11, or Linux / Steam Deck with Proton. Every player
   installs the mod.
-- Permissions (owner-approved target): third-party assets = none; no
-  donation points; no re-uploads; no monetization; no paid mod packs; keep
-  Ask Me for AI training/modification and forks. The live page still shows:
-  third-party assets unspecified, donation points allowed for mods using
-  assets, modification/asset-use/AI/forks = Ask Me, upload/conversion/sold
-  mods = no. Apply the target in the Permissions editor.
+- Permissions (applied in the Nexus editor): third-party content = `No (all
+  content is mine)`; credits empty; custom settings: Re-upload Not allowed,
+  Conversion Not allowed, Modification Ask me, Asset use Ask me, Earning
+  donation points Not allowed, Monetisation Not allowed, AI Modification &
+  Training Ask me, Forks/Parallel versions Ask me.
 - Live page (published): https://www.nexusmods.com/nioh/mods/43 - version
   1.1.4, nine file entries (main `All-in-one (core and add-ons)` plus eight
   optionals; 1.1.3 versions are archived as old versions), category Gameplay,
-  tags `Utilities for Players` only, description BBCode pasted. File scan
-  status: main, source, assist-gauge, enemy-health and kodama 1.1.4
-  quarantined; player, plugin, shrines and shrine-respawn 1.1.4 cleared;
-  page shows `Some suspicious files`. Gallery: 3 images; image 228 (primary)
-  is the old in-mission crop, 229 is `four-players.png`, 230 is `hud-bars.png`.
+  tags `AI Assisted` and `Utilities for Players`, description BBCode pasted.
+  File scan status: main, source, assist-gauge, enemy-health and kodama
+  1.1.4 quarantined; player, plugin, shrines and shrine-respawn 1.1.4
+  cleared; page shows `Some suspicious files`. Gallery: 3 images; primary is
+  `four-players.png`, then `hud-bars.png`, then `preparation-roster.png`; the
+  old in-mission crop was deleted.
 - License: MIT (`LICENSE`). File credits: none (owner choice). Source and
   test notes: https://github.com/Kenja-mc/nioh4p
 
@@ -135,12 +134,12 @@ collected Kodama.
   `8298090` player, `8298102` plugin, `8298108` shrines, `8298111` kodama,
   `8298126` enemy-health, `8298129` assist-gauge, `8298132` shrine-respawn,
   `8298135` source.
-- Scan status on 2026-12-21: 1.1.4 main, source, assist-gauge, enemy-health
+- Scan status on 2026-12-22: 1.1.4 main, source, assist-gauge, enemy-health
   and kodama are quarantined; player, plugin, shrines and shrine-respawn are
-  cleared. Old versions are mostly cleared, except main 1.1.3, plugin `1`
-  and player `1` are quarantined. The page shows `Some suspicious files`.
-  Do not delete or re-upload; email `support@nexusmods.com` with the page,
-  the VirusTotal link and the source repository.
+  cleared. Old versions are mostly cleared, except main 1.1.3, source 1.1.3,
+  plugin `1` and player `1` are quarantined. The page shows `Some suspicious
+  files`. Do not delete or re-upload; email `support@nexusmods.com` with the
+  page, the VirusTotal link and the source repository.
 - Do not include dumps, logs or test tools.
 
 ## 4. Images
@@ -156,10 +155,10 @@ Local gallery files:
    screen (`frame68-initial-prep-a.png`, 1280x720) showing the host plus
    three companions before the countdown.
 
-The live Nexus gallery has three images and is wrong: image 228 (currently
-primary) is the old in-mission crop with three companion names, image 229 is
-`four-players.png`, image 230 is `hud-bars.png`. Replace image 228 with the
-new `preparation-roster.png`, set image 229 as primary, and keep 230. The
+The live Nexus gallery now has three images: primary `four-players.png`
+(`43-1793647448-1661977819.png`), then `hud-bars.png`
+(`43-1793647449-814126378.png`), then `preparation-roster.png`
+(`43-1797956551-714402047.png`). The old in-mission crop was deleted. The
 visitor-search and log-line images in earlier notes were not uploaded.
 
 ## 5. Pre-publish checklist
@@ -178,12 +177,13 @@ visitor-search and log-line images in earlier notes were not uploaded.
 - [x] Owner decisions recorded: intended permissions (third-party assets =
       none, no donation points, no re-uploads, no monetization), file credits
       none, AI disclosure = AI Assisted, license = MIT.
-- [ ] Apply the owner-approved permissions and add the `AI Assisted` tag in
-      the Nexus editor. Live permissions still show third-party unspecified
-      and donation points allowed.
+- [x] Apply the owner-approved permissions and add the `AI Assisted` tag in
+      the Nexus editor. Live: third-party content No, credits empty, donation
+      points Not allowed, other permissions as approved; `AI Assisted` tag is
+      live.
 - [x] Update the description: VirusTotal link/count and AI Assisted
       disclosure.
-- [ ] Replace gallery image 228 with `docs/img/preparation-roster.png` and
+- [x] Replace gallery image 228 with `docs/img/preparation-roster.png` and
       set image 229 as primary.
 - [x] Add "not affiliated with Koei Tecmo or Team Ninja" to the page
       (BBCode footer) and to both READMEs.
